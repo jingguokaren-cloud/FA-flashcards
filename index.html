@@ -567,6 +567,142 @@
                 font-size: 0.8em;
             }
         }
+
+        /* Cloud Sync & Favorites UI */
+        .cloud-bar {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 14px;
+            padding: 12px 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .cloud-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.92em;
+            color: #334155;
+            font-weight: 500;
+        }
+        .cloud-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.85em;
+            font-weight: 700;
+        }
+        .cloud-badge.offline { background: #f1f5f9; color: #64748b; }
+        .cloud-badge.online { background: #dcfce7; color: #166534; }
+        .cloud-badge.syncing { background: #fef3c7; color: #92400e; }
+        .cloud-badge.error { background: #fee2e2; color: #991b1b; }
+        .cloud-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .cloud-btn {
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
+            font-size: 0.88em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .cloud-btn:hover { background: #f8fafc; transform: translateY(-1px); }
+        .cloud-btn.primary {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: white;
+            border: none;
+        }
+        .cloud-btn.sync {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+        }
+        .cloud-btn.danger { color: #b91c1c; border-color: #fecaca; background: #fff5f5; }
+        .stat-item.fav { color: #d97706; }
+        .card-right-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .fav-btn {
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #64748b;
+            font-size: 0.82em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+        .fav-btn:hover { border-color: #f59e0b; color: #d97706; background: #fffbeb; }
+        .fav-btn.active {
+            border-color: #f59e0b;
+            background: #fef3c7;
+            color: #b45309;
+        }
+        .auth-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+        .auth-modal-backdrop.open { display: flex; }
+        .auth-modal {
+            background: white;
+            border-radius: 16px;
+            max-width: 400px;
+            width: 100%;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            color: #1e293b;
+        }
+        .auth-modal h3 { margin: 0 0 6px 0; font-size: 1.25em; color: #0f172a; }
+        .auth-modal .auth-sub { font-size: 0.88em; color: #64748b; margin-bottom: 16px; line-height: 1.5; }
+        .auth-field { margin-bottom: 14px; }
+        .auth-field label { display: block; font-size: 0.86em; font-weight: 600; color: #334155; margin-bottom: 5px; }
+        .auth-field input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 0.96em;
+            outline: none;
+        }
+        .auth-field input:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.15); }
+        .auth-msg {
+            font-size: 0.86em;
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: none;
+        }
+        .auth-msg.error { display: block; background: #fee2e2; color: #991b1b; }
+        .auth-msg.success { display: block; background: #dcfce7; color: #166534; }
+        .auth-modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+        @media print {
+            .cloud-bar, .auth-modal-backdrop, .fav-btn { display: none !important; }
+        }
     </style>
 </head>
 
@@ -576,6 +712,17 @@
             <h1>ACCA FA 复习闪卡</h1>
             <p>Financial Accounting 关键术语复习工具</p>
         </header>
+
+        <!-- 云端账号与同步栏 -->
+        <div class="cloud-bar" id="cloudBar">
+            <div class="cloud-status" id="cloudStatusArea">
+                <span class="cloud-badge offline" id="cloudBadge">☁️ 未登录云端</span>
+                <span id="cloudStatusText">当前仅保存在本机浏览器，登录后跨电脑/手机同步收藏与学习进度</span>
+            </div>
+            <div class="cloud-actions" id="cloudActionsArea">
+                <button class="cloud-btn primary" onclick="openAuthModal('login')">🔑 学号登录同步</button>
+            </div>
+        </div>
 
         <!-- 章节选择 -->
         <div class="chapter-selector">
@@ -607,6 +754,7 @@
         <div class="stats-bar">
             <div class="stat-item mastered">已掌握: <span class="num" id="masteredCount">0</span></div>
             <div class="stat-item not-mastered">未掌握: <span class="num" id="notMasteredCount">0</span></div>
+            <div class="stat-item fav">⭐ 收藏: <span class="num" id="favCount">0</span></div>
             <div class="stat-item total">当前显示: <span class="num" id="showingCount">6</span></div>
         </div>
 
@@ -618,6 +766,8 @@
         <div class="filter-tabs">
             <button class="filter-btn active" data-filter="all">全部<span class="count"
                     id="filterAllCount">6</span></button>
+            <button class="filter-btn" data-filter="favorites">⭐ 已收藏<span class="count"
+                    id="filterFavCount">0</span></button>
             <button class="filter-btn" data-filter="not-mastered">未掌握<span class="count"
                     id="filterNotMasteredCount">0</span></button>
             <button class="filter-btn" data-filter="mastered">已掌握<span class="count"
@@ -935,6 +1085,39 @@
             <p>点击黄色方块查看英文答案 | 点击「通俗解释」深入理解 | 进度自动保存</p>
             <p style="margin-top: 15px; opacity: 0.7; font-size: 0.85em;">© 2025 广外南国 郭静 版权所有</p>
         </footer>
+    </div>
+
+    <!-- 云端登录 / 修改密码弹窗 -->
+    <div class="auth-modal-backdrop" id="authModal" onclick="if(event.target===this) closeAuthModal()">
+        <div class="auth-modal">
+            <h3 id="authModalTitle">🔑 学号云端同步登录</h3>
+            <p class="auth-sub" id="authModalSub">使用你的学号登录，收藏卡片与掌握进度将自动加密保存至云端，换电脑/手机打开一样可恢复。（初始密码：<b>ACCAFA</b>）</p>
+            <div class="auth-msg" id="authMsg"></div>
+            <div id="loginFields">
+                <div class="auth-field">
+                    <label for="authStudentId">学号 Student ID</label>
+                    <input type="text" id="authStudentId" placeholder="请输入学号" autocomplete="username">
+                </div>
+                <div class="auth-field">
+                    <label for="authPassword">密码 Password</label>
+                    <input type="password" id="authPassword" placeholder="初始密码：ACCAFA" autocomplete="current-password">
+                </div>
+            </div>
+            <div id="changePwdFields" style="display:none;">
+                <div class="auth-field">
+                    <label for="authNewPassword">新密码（至少 6 位）</label>
+                    <input type="password" id="authNewPassword" placeholder="输入新密码" autocomplete="new-password">
+                </div>
+                <div class="auth-field">
+                    <label for="authConfirmPassword">确认新密码</label>
+                    <input type="password" id="authConfirmPassword" placeholder="再次输入新密码" autocomplete="new-password">
+                </div>
+            </div>
+            <div class="auth-modal-actions">
+                <button class="cloud-btn" type="button" onclick="closeAuthModal()">取消</button>
+                <button class="cloud-btn primary" id="authSubmitBtn" type="button" onclick="handleAuthSubmit()">登录并同步</button>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -2846,37 +3029,7 @@
                         explanation: {
                             title: "资本储备与收益储备：法律资本保全红线与分红池界限",
                             content: "公司所有者权益中的储备项目根据法律分配属性划分为两大阵营：<br>① Capital reserves / Non-distributable（资本储备）：来源于资本性交易或资产账面公允价值重估，典型代表为 Share premium（股本溢价）与 Revaluation surplus（固定资产重估盈余）。根据资本保全法律准则，严禁用于向普通股股东派发现金股息；<br>② Revenue reserves / Distributable（收益储备）：来源于企业历年经营累计实现并留存的利润，核心代表为 Retained earnings（留存收益）。留存收益是理解可分配利润的重要起点；具体能否及能分多少，仍须满足适用的分配条件，不能只看账面余额。",
-                            analogy: "林间文创公司期末账面有两项储备：<br>• 资本储备：新股东溢价入股沉淀的 50,000 元股本溢价，以及符合重估确认条件的公司房产重估增值的 30,000 元重估盈余。这两笔共 80,000 元属于法律锁死的资本储备，公司绝不能将其当作年终现金红利派发给股东；<br>• 收益储备：公司这一年靠卖文创明信片和帆布袋实打实赚来的累计留存收益 40,000 元（Retained earnings）。经股东会审议批准，公司决定从中拿出 10,000 元进行现金分红。假设满足分配条件且有足够现金：这 10,000 元分红减少留存收益。"
-                        }
-                    },
-                    {
-                        id: "13-11",
-                        category: "储备类型",
-                        question: "留存收益滚存：<br><blank>Closing retained earnings</blank>（期末留存收益）＝<blank>Opening retained earnings</blank>（期初留存收益）＋<blank>Profit for the year</blank>（本期利润）−<blank>Dividends recognised</blank>（已确认股利）−<blank>Bonus issue from retained earnings</blank>（以留存收益转增的股本）。",
-                        explanation: {
-                            title: "留存收益滚存模型：经营积累、股东分红与内部转增的综合算式",
-                            content: "把 Retained earnings（留存收益）想象成公司历年经营留下的“可分红盈利蓄水池”，其期末滚存公式就自然成立：<br>① 往水池蓄水（+）：每年赚到的 Profit for the year（当期净利润）流入留存收益；<br>② 从水池放水（−）：当年已宣告批准派发的现金股利（Dividends recognised），以及动用留存收益免费发放的红股（Bonus issue from retained earnings），都会从这个池子里扣减（绝不进损益表扣减净利润）；<br>★ 做题警示：若题目要求先使用股本溢价、不足部分再使用留存收益发放红股，就按这一安排只扣减溢价不足的那部分留存收益，不能把这一顺序说成放之四海而皆准的法定要求。",
-                            analogy: "文创小铺留存收益年终大盘点：<br>• 年初账面留存收益为 50,000 元（期初）；<br>• 本年度文创小铺经营状况良好，实现净利润 80,000 元（加项 + 80,000）；<br>• 年末股东会批准向全体股东分红 20,000 元（减项 − 20,000）；<br>• 年中小铺实施红股方案，因股本溢价不足额外动用了留存收益 5,000 元（减项 − 5,000）；<br>• 年末小铺期末留存收益余额 = 50,000 + 80,000 − 20,000 − 5,000 = 105,000 元。公式各元素分工明确，一算即准。"
-                        }
-                    },
-                    {
-                        id: "13-19",
-                        category: "股利计算",
-                        question: "普通股股利的三种计算方法：<br>① <blank>Percentage of distributable profit</blank>（按可分配利润比例）：题目给定的可分配利润×派息比例；<br>② <blank>Percentage of nominal value</blank>（按股份面值比例）：已发行股数×面值×股息率；<br>③ <blank>Dividend per share</blank>（每股股息）：已发行股数×每股派息额。<br>按每股股利计算、且题目给出股本金额时，先求<blank>Number of issued shares</blank>（已发行股数）＝股本面值总额÷每股面值，再乘每股股利。<br>计算时须识别题目给出的基数，并统一每股金额单位。",
-                        explanation: {
-                            title: "股息计算三大法则：认清计算基数，严禁混用市价",
-                            content: "考试中普通股股利的计算主要有三种命题形式，审题第一步必须看清计算基数：<br>① 形式一（按可分配利润比例）：股利 = 普通股股东可分配净利润 × 派息百分比（若公司另发行了权益类优先股，须先减去当年及累积欠付的优先股股息后，才按比例计算普通股股利！）；<br>② 形式二（按股份面值比例）：股利 = 已发行股份总面值 × 股息百分比（或 股数 × 每股面值 × 股息率）；<br>③ 形式三（按每股固定派息额）：股利 = 已发行股份数量 × Dividend per share（每股股利）；<br>★ 黄金避坑铁律：当题目给出每股派息额（如每股 0.05 元或 5 分）而题干仅给出股本金额时，必须先换算为股数：已发行股数 = 股本金额 ÷ 每股面值，再乘以每股派息额！无论股票在市场炒到多高，在按面值比例派息或按每股金额派息的条件下，不能改用 Market price（市价）作为基数！",
-                            analogy: "林间文创公司为普通股股东计算股利的三种不同场景：<br>• 方法一：当年扣除优先股股息后可供普通股分配的利润为 60,000 元，决议拿出 30% 分红，普通股股利 = 60,000 × 30% = 18,000 元；<br>• 方法二：公司已发行普通股面值总额为 100,000 元，约定按面值 8% 派息，股利 = 100,000 × 8% = 8,000 元；<br>• 方法三：公司账面股本为 50,000 元（每股面值 0.50 元，折合 100,000 股），决议每股派发 0.02 元（2 分）股利。计算时先算出股数 100,000 股，再乘每股 0.02 元，股利 = 100,000 × 0.02 = 2,000 元。即使股票市价涨到了每股 3.00 元，在按面值比例或每股金额派息时也绝不用 3.00 元算分红。"
-                        }
-                    },
-                    {
-                        id: "13-12",
-                        category: "股利",
-                        question: "两种股利类型：<br>① <blank>Interim dividend</blank>（中期股利）：通常在<blank>During the accounting year</blank>（会计年度中途）支付；<br>② <blank>Final dividend</blank>（末期股利）：通常在<blank>After the accounting year-end</blank>（会计年度结束后），经所需批准程序后支付。",
-                        explanation: {
-                            title: "中期与末期股利：年中先分一次，年结后再决定末期分红",
-                            content: "两种股利的区别，先看它们通常安排在一年中的哪个阶段：<br>① Interim dividend（中期股利）：会计年度还没结束，公司在年中安排的一次利润分配，通常由董事会决议并支付。可以理解为“这一年还在营业，先按已批准的安排分一次红”；<br>② Final dividend（末期股利）：通常等年度结束、全年经营结果更清楚后，由董事会提出方案，再经所需批准程序后支付。可以理解为“全年账算清楚，再决定末期分多少”；<br>★ 分清两个问题：中期、末期说的是股利类型；能否在某个报告日确认应付股利，还要看当日是否已形成支付义务，不能只凭名称判断。",
-                            analogy: "文创小铺以12月31日为年结日，小林和股东们商量一年里的两次分红安排：<br>• 年中先分一次：7月，小铺已完成批准程序并支付10,000元股利。小林笑着说：“上半年卖帆布袋赚了些利润，先按批准的安排给大家分一次。”这就是 Interim dividend（中期股利）；<br>• 年结后再决定：12月28日，小林先提出20,000元末期分红方案，但要等次年3月股东大会批准后才支付。“先把全年账看清楚，再正式决定这次分红。”这就是 Final dividend（末期股利）的安排；<br>• 同样是给股东分钱，一个在年度中途支付，一个通常在年结后经批准支付；不能因为小林提前说了“打算分”，就当成已经批准。"
+                            analogy: "资本储备类似于股票发行溢价或房产重估增值，属于“账面锁定的资本安全垫”，受资本保全规则限制不能用来发出现金红利；而收益储备（留存收益）则是公司经营累计赚取并留存下来的利润，是可分配利润的核心池。"
                         }
                     },
                     {
@@ -4114,20 +4267,59 @@
         };
 
         // ==================== 状态管理 ====================
+        const STORAGE_KEY = 'fa-flashcards-progress';
+        const FAV_KEY = 'fa-flashcards-favorites';
+        const SESSION_KEY = 'fa-flashcards-supabase-session';
+        const SB_URL = 'https://ahkmhdsbrlyepskosysl.supabase.co';
+        const SB_KEY = 'sb_publishable_sVu5PcG6vCEdnGEw2hAXaA_Te010f_f';
+        const DECK_KEY = 'fa_flashcards';
+
         let currentChapter = 'all';
         let currentFilter = 'all';
         let currentCategory = 'all';
+        let cardProgress = {};
+        let cardFavorites = {};
+        let cloudSession = null;
+        let syncTimer = null;
+        let isSyncing = false;
+        let hasUnsyncedChanges = false;
 
         function loadProgress() {
-            const saved = localStorage.getItem('fa-flashcards-progress');
-            return saved ? JSON.parse(saved) : {};
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                cardProgress = saved ? JSON.parse(saved) : {};
+                const favSaved = localStorage.getItem(FAV_KEY);
+                cardFavorites = favSaved ? JSON.parse(favSaved) : {};
+                const sessSaved = localStorage.getItem(SESSION_KEY);
+                cloudSession = sessSaved ? JSON.parse(sessSaved) : null;
+            } catch (e) {
+                cardProgress = {};
+                cardFavorites = {};
+                cloudSession = null;
+            }
+            return cardProgress;
         }
 
-        function saveProgress(progress) {
-            localStorage.setItem('fa-flashcards-progress', JSON.stringify(progress));
+        function saveSession() {
+            try {
+                if (cloudSession) localStorage.setItem(SESSION_KEY, JSON.stringify(cloudSession));
+                else localStorage.removeItem(SESSION_KEY);
+            } catch (e) { }
         }
 
-        let cardProgress = loadProgress();
+        function saveProgress(progress = cardProgress, skipCloudSync = false) {
+            if (progress !== undefined) cardProgress = progress;
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(cardProgress));
+                localStorage.setItem(FAV_KEY, JSON.stringify(cardFavorites));
+            } catch (e) { }
+            if (!skipCloudSync && cloudSession) {
+                hasUnsyncedChanges = true;
+                scheduleCloudSync();
+            }
+        }
+
+        loadProgress();
 
         // ==================== 工具函数 ====================
         function getAllCards() {
@@ -4155,7 +4347,9 @@
                 cards = cards.filter(c => c.category === currentCategory);
             }
 
-            if (currentFilter === 'mastered') {
+            if (currentFilter === 'favorites') {
+                cards = cards.filter(c => !!cardFavorites[c.id]);
+            } else if (currentFilter === 'mastered') {
                 cards = cards.filter(c => cardProgress[c.id] === 'mastered');
             } else if (currentFilter === 'not-mastered') {
                 cards = cards.filter(c => cardProgress[c.id] === 'not-mastered');
@@ -4287,7 +4481,10 @@
                             <span class="card-category">${card.category}</span>
                             ${statusBadge}
                         </div>
-                        <span class="card-number">#${displayNum}</span>
+                        <div class="card-right-meta">
+                            <button class="fav-btn ${cardFavorites[card.id] ? 'active' : ''}" onclick="toggleFavorite('${card.id}')" title="收藏本题">${cardFavorites[card.id] ? '⭐ 已收藏' : '☆ 收藏'}</button>
+                            <span class="card-number">#${displayNum}</span>
+                        </div>
                     </div>
                     <div class="card-question">${questionHtml}</div>
                     <div class="card-actions">
@@ -4330,14 +4527,17 @@
 
             const mastered = baseCards.filter(c => cardProgress[c.id] === 'mastered').length;
             const notMastered = baseCards.filter(c => cardProgress[c.id] === 'not-mastered').length;
+            const favCount = baseCards.filter(c => !!cardFavorites[c.id]).length;
             const unmarked = baseCards.filter(c => !cardProgress[c.id]).length;
             const showing = getFilteredCards().length;
 
             document.getElementById('masteredCount').textContent = mastered;
             document.getElementById('notMasteredCount').textContent = notMastered;
+            document.getElementById('favCount').textContent = favCount;
             document.getElementById('showingCount').textContent = showing;
 
             document.getElementById('filterAllCount').textContent = baseCards.length;
+            document.getElementById('filterFavCount').textContent = favCount;
             document.getElementById('filterMasteredCount').textContent = mastered;
             document.getElementById('filterNotMasteredCount').textContent = notMastered;
             document.getElementById('filterUnmarkedCount').textContent = unmarked;
@@ -4478,8 +4678,19 @@
             }
         }
 
+        function toggleFavorite(cardId) {
+            if (cardFavorites[cardId]) {
+                delete cardFavorites[cardId];
+            } else {
+                cardFavorites[cardId] = true;
+            }
+            saveProgress(cardProgress);
+            renderCards();
+            updateStats();
+        }
+
         function resetProgress() {
-            if (confirm('确定要重置所有学习进度吗？此操作不可撤销。')) {
+            if (confirm('确定要重置所有学习进度吗？此操作不可撤销。（已收藏卡片会保留）')) {
                 cardProgress = {};
                 saveProgress(cardProgress);
                 renderCards();
@@ -4487,8 +4698,379 @@
             }
         }
 
+        // ==================== Supabase 云端同步与登录 ====================
+        let authModalMode = 'login';
+
+        function studentEmail(sid) {
+            return String(sid || '').trim().toLowerCase() + '@gwng.edu.cn';
+        }
+
+        function renderCloudBar(state = null, detailText = null) {
+            const badge = document.getElementById('cloudBadge');
+            const statusText = document.getElementById('cloudStatusText');
+            const actions = document.getElementById('cloudActionsArea');
+            if (!badge || !statusText || !actions) return;
+
+            if (!cloudSession) {
+                badge.className = 'cloud-badge offline';
+                badge.textContent = '☁️ 未登录云端';
+                statusText.textContent = detailText || '当前仅保存在本机浏览器，登录后跨电脑/手机同步收藏与学习进度';
+                actions.innerHTML = `<button class="cloud-btn primary" onclick="openAuthModal('login')">🔑 学号登录同步</button>`;
+                return;
+            }
+
+            if (state === 'syncing') {
+                badge.className = 'cloud-badge syncing';
+                badge.textContent = `⏳ 同步中 (${cloudSession.student_id})`;
+            } else if (state === 'error') {
+                badge.className = 'cloud-badge error';
+                badge.textContent = `⚠️ 同步异常 (${cloudSession.student_id})`;
+            } else {
+                badge.className = 'cloud-badge online';
+                badge.textContent = `✓ 已登录：${cloudSession.student_id}`;
+            }
+
+            if (detailText) {
+                statusText.textContent = detailText;
+            } else if (state !== 'syncing' && state !== 'error') {
+                statusText.textContent = hasUnsyncedChanges
+                    ? '有本地更改待上传...'
+                    : '云端已连接 · 收藏与学习进度跨设备自动同步';
+            }
+
+            actions.innerHTML = `
+                <button class="cloud-btn sync" onclick="manualSyncNow()">☁️ 立即同步</button>
+                <button class="cloud-btn" onclick="openAuthModal('changepwd')">🔒 修改密码</button>
+                <button class="cloud-btn danger" onclick="logoutCloud()">🚪 退出</button>
+            `;
+        }
+
+        function setAuthMsg(text, type) {
+            const el = document.getElementById('authMsg');
+            if (!el) return;
+            if (!text) {
+                el.className = 'auth-msg';
+                el.textContent = '';
+                return;
+            }
+            el.className = 'auth-msg ' + (type || 'error');
+            el.textContent = text;
+        }
+
+        function openAuthModal(mode = 'login') {
+            authModalMode = mode;
+            setAuthMsg('');
+            const modal = document.getElementById('authModal');
+            const title = document.getElementById('authModalTitle');
+            const sub = document.getElementById('authModalSub');
+            const loginFields = document.getElementById('loginFields');
+            const pwdFields = document.getElementById('changePwdFields');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            if (mode === 'changepwd') {
+                title.textContent = '🔒 修改登录密码';
+                sub.innerHTML = `当前学号：<b>${cloudSession ? cloudSession.student_id : ''}</b>。修改后请牢记新密码。`;
+                loginFields.style.display = 'none';
+                pwdFields.style.display = 'block';
+                submitBtn.textContent = '确认修改';
+                document.getElementById('authNewPassword').value = '';
+                document.getElementById('authConfirmPassword').value = '';
+                modal.classList.add('open');
+                setTimeout(() => document.getElementById('authNewPassword').focus(), 50);
+            } else {
+                title.textContent = '🔑 学号云端同步登录';
+                sub.innerHTML = '使用你的学号登录，收藏卡片与掌握进度将自动加密保存至云端，换电脑/手机打开一样可恢复。（初始密码：<b>ACCAFA</b>）';
+                loginFields.style.display = 'block';
+                pwdFields.style.display = 'none';
+                submitBtn.textContent = '登录并同步';
+                document.getElementById('authPassword').value = '';
+                modal.classList.add('open');
+                setTimeout(() => document.getElementById('authStudentId').focus(), 50);
+            }
+        }
+
+        function closeAuthModal() {
+            const modal = document.getElementById('authModal');
+            if (modal) modal.classList.remove('open');
+        }
+
+        async function ensureValidToken() {
+            if (!cloudSession) return null;
+            const nowSec = Math.floor(Date.now() / 1000);
+            if (cloudSession.access_token && cloudSession.expires_at && nowSec < cloudSession.expires_at - 60) {
+                return cloudSession.access_token;
+            }
+            if (!cloudSession.refresh_token) {
+                cloudSession = null;
+                saveSession();
+                renderCloudBar('error', '登录已过期，请重新登录');
+                return null;
+            }
+            try {
+                const resp = await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`, {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ refresh_token: cloudSession.refresh_token })
+                });
+                const data = await resp.json();
+                if (!resp.ok || !data.access_token) {
+                    cloudSession = null;
+                    saveSession();
+                    renderCloudBar('offline', '登录状态已过期，请重新用学号登录');
+                    return null;
+                }
+                cloudSession.access_token = data.access_token;
+                cloudSession.refresh_token = data.refresh_token || cloudSession.refresh_token;
+                cloudSession.expires_at = Math.floor(Date.now() / 1000) + (data.expires_in || 3600);
+                saveSession();
+                return cloudSession.access_token;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function pullCloudProgress() {
+            const token = await ensureValidToken();
+            if (!token || !cloudSession) return null;
+            const url = `${SB_URL}/rest/v1/student_practice_progress?user_id=eq.${encodeURIComponent(cloudSession.user_id)}&deck_key=eq.${encodeURIComponent(DECK_KEY)}&select=progress_json,answers_json,favorites_json,updated_at`;
+            const resp = await fetch(url, {
+                headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token }
+            });
+            if (!resp.ok) throw new Error('拉取云端数据失败 (' + resp.status + ')');
+            const rows = await resp.json();
+            return rows && rows.length > 0 ? rows[0] : null;
+        }
+
+        async function pushCloudProgress(keepalive = false) {
+            if (!cloudSession) return false;
+            const token = await ensureValidToken();
+            if (!token) return false;
+            if (isSyncing && !keepalive) return false;
+            isSyncing = true;
+            if (!keepalive) renderCloudBar('syncing', '正在上传学习进度与收藏...');
+            try {
+                const payload = {
+                    user_id: cloudSession.user_id,
+                    deck_key: DECK_KEY,
+                    student_id: cloudSession.student_id,
+                    progress_json: cardProgress,
+                    answers_json: {},
+                    favorites_json: cardFavorites,
+                    updated_at: new Date().toISOString()
+                };
+                const resp = await fetch(`${SB_URL}/rest/v1/student_practice_progress?on_conflict=user_id,deck_key`, {
+                    method: 'POST',
+                    keepalive: !!keepalive,
+                    headers: {
+                        'apikey': SB_KEY,
+                        'Authorization': 'Bearer ' + token,
+                        'Content-Type': 'application/json',
+                        'Prefer': 'resolution=merge-duplicates,return=minimal'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (!resp.ok) {
+                    const errTxt = await resp.text();
+                    throw new Error(errTxt || ('HTTP ' + resp.status));
+                }
+                hasUnsyncedChanges = false;
+                const timeStr = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+                if (!keepalive) renderCloudBar('online', `✓ 云端已同步（${timeStr}）`);
+                return true;
+            } catch (e) {
+                if (!keepalive) renderCloudBar('error', '同步失败：' + (e.message || '网络异常，本地数据已保留'));
+                return false;
+            } finally {
+                isSyncing = false;
+            }
+        }
+
+        function scheduleCloudSync() {
+            if (!cloudSession) return;
+            renderCloudBar('syncing', '检测到改动，即将自动同步到云端...');
+            if (syncTimer) clearTimeout(syncTimer);
+            syncTimer = setTimeout(() => {
+                syncTimer = null;
+                pushCloudProgress(false);
+            }, 900);
+        }
+
+        async function manualSyncNow() {
+            if (!cloudSession) { openAuthModal('login'); return; }
+            if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+            if (hasUnsyncedChanges) {
+                await pushCloudProgress(false);
+            } else {
+                renderCloudBar('syncing', '正在从云端检查最新进度...');
+                try {
+                    const row = await pullCloudProgress();
+                    if (row) {
+                        cardProgress = row.progress_json || {};
+                        cardFavorites = row.favorites_json || {};
+                        saveProgress(cardProgress, true);
+                        renderCards();
+                        updateStats();
+                    }
+                    const timeStr = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+                    renderCloudBar('online', `✓ 已与云端保持一致（${timeStr}）`);
+                } catch (e) {
+                    renderCloudBar('error', e.message || '拉取失败');
+                }
+            }
+        }
+
+        async function handleAuthSubmit() {
+            const btn = document.getElementById('authSubmitBtn');
+            btn.disabled = true;
+            setAuthMsg('');
+            try {
+                if (authModalMode === 'changepwd') {
+                    const p1 = document.getElementById('authNewPassword').value;
+                    const p2 = document.getElementById('authConfirmPassword').value;
+                    if (!p1 || p1.length < 6) {
+                        setAuthMsg('新密码长度至少需要 6 位', 'error');
+                        return;
+                    }
+                    if (p1 !== p2) {
+                        setAuthMsg('两次输入的新密码不一致', 'error');
+                        return;
+                    }
+                    const token = await ensureValidToken();
+                    if (!token) {
+                        setAuthMsg('登录状态已失效，请重新登录', 'error');
+                        return;
+                    }
+                    const resp = await fetch(`${SB_URL}/auth/v1/user`, {
+                        method: 'PUT',
+                        headers: {
+                            'apikey': SB_KEY,
+                            'Authorization': 'Bearer ' + token,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ password: p1 })
+                    });
+                    const data = await resp.json();
+                    if (!resp.ok) throw new Error(data.msg || data.error_description || '修改密码失败');
+                    setAuthMsg('密码修改成功！下次请使用新密码登录。', 'success');
+                    setTimeout(closeAuthModal, 900);
+                    return;
+                }
+
+                const sid = (document.getElementById('authStudentId').value || '').trim();
+                const pwd = document.getElementById('authPassword').value || '';
+                if (!sid || !pwd) {
+                    setAuthMsg('请输入学号和密码', 'error');
+                    return;
+                }
+
+                const preProgress = { ...cardProgress };
+                const preFavs = { ...cardFavorites };
+                const hasLocalPre = Object.keys(preProgress).length > 0 || Object.keys(preFavs).length > 0;
+
+                const resp = await fetch(`${SB_URL}/auth/v1/token?grant_type=password`, {
+                    method: 'POST',
+                    headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: studentEmail(sid), password: pwd })
+                });
+                const data = await resp.json();
+                if (!resp.ok || !data.access_token || !data.user) {
+                    const msg = data.error_description || data.msg || '';
+                    if (msg.toLowerCase().includes('invalid')) {
+                        throw new Error('学号或密码错误（初始密码为 ACCAFA，区分大小写）');
+                    }
+                    throw new Error(msg || '登录失败，请检查学号和密码');
+                }
+
+                cloudSession = {
+                    access_token: data.access_token,
+                    refresh_token: data.refresh_token,
+                    expires_at: Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+                    user_id: data.user.id,
+                    student_id: sid
+                };
+                saveSession();
+                renderCloudBar('syncing', '登录成功，正在拉取云端进度...');
+
+                const row = await pullCloudProgress();
+                const cloudProg = (row && row.progress_json) ? row.progress_json : {};
+                const cloudFav = (row && row.favorites_json) ? row.favorites_json : {};
+
+                if (hasLocalPre) {
+                    cardProgress = { ...cloudProg, ...preProgress };
+                    cardFavorites = { ...cloudFav, ...preFavs };
+                    saveProgress(cardProgress, true);
+                    await pushCloudProgress(false);
+                } else {
+                    cardProgress = cloudProg;
+                    cardFavorites = cloudFav;
+                    saveProgress(cardProgress, true);
+                    const timeStr = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+                    renderCloudBar('online', `✓ 已从云端加载（${timeStr}）`);
+                }
+
+                renderCards();
+                updateStats();
+                closeAuthModal();
+            } catch (e) {
+                setAuthMsg(e.message || '操作失败，请稍后重试', 'error');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function logoutCloud() {
+            if (!confirm('退出登录会清空本机页面显示的闪卡进度和收藏（云端数据安全保留，重新登录即可恢复），避免共用电脑串号。确定退出吗？')) {
+                return;
+            }
+            if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+            cloudSession = null;
+            hasUnsyncedChanges = false;
+            cardProgress = {};
+            cardFavorites = {};
+            saveSession();
+            saveProgress(cardProgress, true);
+            renderCloudBar();
+            renderCards();
+            updateStats();
+        }
+
+        async function syncFromCloudOnInit() {
+            if (!cloudSession) {
+                renderCloudBar();
+                return;
+            }
+            renderCloudBar('syncing', '正在从云端同步最新记录...');
+            try {
+                const row = await pullCloudProgress();
+                if (row) {
+                    cardProgress = row.progress_json || {};
+                    cardFavorites = row.favorites_json || {};
+                    saveProgress(cardProgress, true);
+                    renderCards();
+                    updateStats();
+                }
+                const timeStr = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+                renderCloudBar('online', `✓ 云端已同步（${timeStr}）`);
+            } catch (e) {
+                renderCloudBar('error', '离线模式（将保留本机记录，稍后点“立即同步”）');
+            }
+        }
+
+        window.addEventListener('pagehide', () => {
+            if (cloudSession && hasUnsyncedChanges) {
+                pushCloudProgress(true);
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && document.getElementById('authModal')?.classList.contains('open')) {
+                handleAuthSubmit();
+            } else if (e.key === 'Escape' && document.getElementById('authModal')?.classList.contains('open')) {
+                closeAuthModal();
+            }
+        });
+
         // ==================== 初始化 ====================
         function init() {
+            renderCloudBar();
             initChapterButtons();
             renderCategoryTabs();
             renderCards();
@@ -4503,50 +5085,14 @@
                     updateStats();
                 });
             });
+
+            if (cloudSession) {
+                syncFromCloudOnInit();
+            }
         }
 
         init();
     </script>
-    <!-- Code injected by live-server -->
-    <script>
-        // <![CDATA[  <-- For SVG support
-        if ('WebSocket' in window) {
-            (function () {
-                function refreshCSS() {
-                    var sheets = [].slice.call(document.getElementsByTagName("link"));
-                    var head = document.getElementsByTagName("head")[0];
-                    for (var i = 0; i < sheets.length; ++i) {
-                        var elem = sheets[i];
-                        var parent = elem.parentElement || head;
-                        parent.removeChild(elem);
-                        var rel = elem.rel;
-                        if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
-                            var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
-                            elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
-                        }
-                        parent.appendChild(elem);
-                    }
-                }
-                var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
-                var address = protocol + window.location.host + window.location.pathname + '/ws';
-                var socket = new WebSocket(address);
-                socket.onmessage = function (msg) {
-                    if (msg.data == 'reload') window.location.reload();
-                    else if (msg.data == 'refreshcss') refreshCSS();
-                };
-                if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
-                    console.log('Live reload enabled.');
-                    sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
-                }
-            })();
-        }
-        else {
-            console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
-        }
-        // ]]>
-    </script>
-
-
 </body>
 
 </html>
